@@ -118,7 +118,10 @@ Texture2D tex : register(t0);
 SamplerState sam : register(s0);
 
 float4 PS(PS_IN input) : SV_Target {
-    if (input.pad > 0.5) return float4(0.2, 0.6, 1.0, 0.3); // 選択範囲の色
+    if (input.pad > 0.5) {
+        if (input.LocalUV.x < 0.0 || input.LocalUV.x > 1.0 || input.LocalUV.y < 0.0 || input.LocalUV.y > 1.0) discard;
+        return float4(0.2, 0.6, 1.0, 0.3); // 選択範囲の色
+    }
 
     float a = GetAlpha(input.LocalUV, input.eTop, input.eRight, input.eBottom, input.eLeft);
     if (a < 0.0) discard;
